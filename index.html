@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hexed History - Decode Historical Clues</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 Hexed History</h1>
+            <p>Decode historical clues to reveal forgotten events</p>
+        </header>
+
+        <div class="game-wrapper">
+            <!-- Start Screen -->
+            <div id="startScreen" class="screen active">
+                <div class="start-content">
+                    <h2>Welcome to Hexed History</h2>
+                    <p>Decode historical clues hidden in:</p>
+                    <ul class="encoding-list">
+                        <li><strong>Hexadecimal</strong> - Base-16 encoding</li>
+                        <li><strong>Base64</strong> - Text encoding standard</li>
+                        <li><strong>ROT13</strong> - Letter rotation cipher</li>
+                        <li><strong>Caesar Cipher</strong> - Simple shift cipher</li>
+                    </ul>
+                    <p class="instructions">Decode each clue and match it to the correct historical event. Get +10 for correct, -1 for wrong.</p>
+                    <button id="startBtn" class="btn btn-primary">Start Game</button>
+                </div>
+            </div>
+
+            <!-- Game Screen -->
+            <div id="gameScreen" class="screen">
+                <div class="game-header">
+                    <div class="score">Score: <span id="score">0</span></div>
+                    <div class="progress">
+                        <div class="progress-label">Progress: <span id="current">0</span>/<span id="total">20</span></div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="clue-box">
+                    <div class="clue-category" id="category">Ancient History</div>
+                    <div class="clue-container">
+                        <div class="clue-label">Encoded Clue:</div>
+                        <div class="clue-text" id="clueText"></div>
+                    </div>
+                    <div class="decode-hint" id="decodeHint">Hint: Hover over the clue to see encoding type</div>
+                </div>
+
+                <div class="options">
+                    <div class="options-label">What historical event does this clue describe?</div>
+                    <div id="optionsContainer" class="options-container"></div>
+                </div>
+
+                <div class="controls">
+                    <button id="skipBtn" class="btn btn-secondary">Skip Question</button>
+                    <button id="hintBtn" class="btn btn-secondary">Decode Hint</button>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="resultsScreen" class="screen">
+                <div class="results-content">
+                    <h2>Game Complete! 🎉</h2>
+                    <div class="final-score">
+                        <div class="score-number" id="finalScore">0</div>
+                        <div class="score-label">out of 200 points</div>
+                    </div>
+                    <div class="accuracy">
+                        <span id="accuracy">0</span>% Correct
+                    </div>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-label">Correct Answers:</span>
+                            <span class="stat-value" id="correctCount">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Wrong Answers:</span>
+                            <span class="stat-value" id="wrongCount">0</span>
+                        </div>
+                    </div>
+                    <div class="results-actions">
+                        <button id="restartBtn" class="btn btn-primary">Play Again</button>
+                        <button id="reviewBtn" class="btn btn-secondary">Review Answers</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review Screen -->
+            <div id="reviewScreen" class="screen">
+                <div class="review-header">
+                    <h2>Review Your Answers</h2>
+                    <button id="backBtn" class="btn btn-secondary">Back to Results</button>
+                </div>
+                <div id="reviewList" class="review-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
